@@ -1,4 +1,9 @@
 # YourProj
+Hey, I'm would life to create a muisc Manager to host my media. TBC for more inform on conplexilty 
+ 
+ 
+ 
+ 
  Are you in a Group?
  only me
 – If so, who else is in your group?

@@ -1,8 +1,18 @@
 # YourProj
 Hey, I'm would life to create a muisc Manager to host my media. TBC for more inform on conplexilty 
+  MP3 File Manager
+
+Design Patterns Implemented
+
+1. Strategy Pattern
+Used for sorting MP3 files.
+Classes:
+- SortStrategy
  
- 
- 
+ 2. Builder Pattern
+Used for constructing MP3 metadata objects.
+Classes:
+- MP3MetadataBuilder
  
  Are you in a Group?
  only me

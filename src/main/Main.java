@@ -3,23 +3,58 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
+import java.util.List;
+
+import java.util.Collections;
+import java.util.Comparator;
 
 
-        JFrame frame = new JFrame("Surprise Box");
-        frame.setSize(800, 800);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setLayout(new FlowLayout());
 
-        
-        JButton button = new JButton("Click for a Surprise");
+      public class MP3File {
+    private String path;
+    private mp3data data;
 
-        button.addActionListener() 
-            try {
-                URI link = new URI("https://www.youtube.com/watch?v=dQw4w9WgXcQ");
-                Desktop.getDesktop().browse(link);
-            }
+    public MP3File(String path, mp3data metadata) {
+        this.path = path;
+        this.metadata = metadata;
+    }
+
+    public String getPath() { return path; }
+    public  mp3data getMetadata() { return metadata; }
+
+   public class mp3data {
+    private String title;
+    private String artist;
+    private String album;
+    private int duration;
+
+    public mp3data(String title, String artist, String album, int duration) {
+        this.title = title;
+        this.artist = artist;
+        this.album = album;
+        this.duration = duration;
+    }
+
+    public String getTitle() { return title; }
+    public String getArtist() { return artist; }
+    public String getAlbum() { return album; }
+    public int getDuration() { return duration; }
+}
+    public class MP3Manager {
+    private SortStrategy strategy;
+
+    public void setSortStrategy(SortStrategy strategy) {
+        this.strategy = strategy;
+    }
+
+    public void sortFiles(List<MP3File> files) {
+        if (strategy != null) {
+            strategy.sort(files);
         }
-
-   
-    
+    }
+}
+public class SortByArtist implements SortStrategy {
+    public void sort(List<MP3File> files) {
+        Collections.sort(files, Comparator.comparing(f -> f.getdata().getArtist()));
+    }
 }

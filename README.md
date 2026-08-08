@@ -31,6 +31,4 @@ yes in command line
 example)
 src/main/Main.java 
 
-<img width="1623" height="584" alt="jPJFZjCm4CRlVWeV4otT2xTeLIqLuiHA5UK5tCGKIwaTsMCj5V3kZ6CFcQI6s_Qogz_yyUVlI_8SG7c8rr60WL7BetS_RlAe0BItSeV_XV3g_21Vb5KNxOKm5alVLA__raf9_XGIVm_oee5AZUfx5ot8Jfx06tjfIuyQXd_sl9FJAnluBKG_Og_yejLOFtCd0pYFG7OeT7gYFVdl_err" src="https://github.com/user-attachments/assets/fd873eb0-0cc9-4bdb-bf77-b7b62a405dbd" />
 
-                     

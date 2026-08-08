@@ -30,3 +30,101 @@ yes in command line
 – Where is the entry point to your project? (src/main/Main.java for
 example)
 src/main/Main.java 
+                      Poxy Pattern
+                    ┌──────────────────────────┐
+                    │     PasswordManager      │
+                    │       <<interface>>      │
+                    │--------------------------│
+                    │ + getPassword(account)   │
+                    │ + addPassword(account,pw)│
+                    └───────────▲──────────────┘
+                                │
+                ┌───────────────┴────────────────┐
+                │                                   │
+┌──────────────────────────┐        ┌──────────────────────────────┐
+│   RealPasswordManager    │        │   PasswordManagerProxy       │
+│   implements PasswordManager     │        │   implements PasswordManager     │
+│----------------------------------│        │----------------------------------│
+│ - storage : Map<String,String>   │        │ - realManager : PasswordManager  │
+│ + getPassword(account)           │        │ - authenticated : boolean        │
+│ + addPassword(account,pw)        │        │ + authenticate(masterPassword)   │
+│   (actual password storage)      │        │ + getPassword(account)           │
+└──────────────────────────┘        │ + addPassword(account,pw)                │
+                                   │   (checks authentication first)          │
+                                   └──────────────────────────────────────────┘
+                        builder Pattern
+                    ┌──────────────────────────┐
+                   │        MP3File           │
+                   │--------------------------│
+                   │ - title : String         │
+                   │ - artist : String        │
+                   │ - album : String         │
+                   │ - duration : int         │
+                   │ - bitrate : int          │
+                   │--------------------------│
+                   │ + MP3File(builder)       │
+                   └───────────▲──────────────┘
+                               │
+                   ┌───────────┴──────────────────┐
+                   │        MP3FileBuilder         │
+                   │-------------------------------│
+                   │ + setTitle(String)            │
+                   │ + setArtist(String)           │
+                   │ + setAlbum(String)            │
+                   │ + setDuration(int)            │
+                   │ + setBitrate(int)             │
+                   │ + build() : MP3File           │
+                   └───────────────────────────────┘
+                   strategy Pattern
+                   ┌──────────────────────────┐
+                   │      SortStrategy        │
+                   │       <<interface>>      │
+                   │--------------------------│
+                   │ + sort(List<MP3File>)    │
+                   └───────────▲──────────────┘
+                               │
+        ┌──────────────────────┼────────────────────────┐
+        │                      │                        │
+┌──────────────────┐  ┌──────────────────┐  ┌────────────────────┐
+│ SortByTitle      │  │ SortByArtist     │  │ SortByDuration      │
+│ implements       │  │ implements       │  │ implements           │
+│ SortStrategy     │  │ SortStrategy     │  │ SortStrategy         │
+└──────────────────┘  └──────────────────┘  └────────────────────┘
+
+                   ┌──────────────────────────┐
+                   │      MP3Sorter           │
+                   │--------------------------│
+                   │ - strategy : SortStrategy│
+                   │ + setStrategy(strategy)  │
+                   │ + sort(list)             │
+                   └──────────────────────────┘
+                        state pattern
+                   ┌──────────────────────────┐
+                   │        PlayerState       │
+                   │       <<interface>>      │
+                   │--------------------------│
+                   │ + play()                 │
+                   │ + pause()                │
+                   │ + stop()                 │
+                   └───────────▲──────────────┘
+                               │
+        ┌──────────────────────┼────────────────────────┐
+        │                      │                        │
+┌──────────────────┐  ┌──────────────────┐  ┌────────────────────┐
+│ PlayingState     │  │ PausedState      │  │ StoppedState        │
+│ implements       │  │ implements       │  │ implements           │
+│ PlayerState      │  │ PlayerState      │  │ PlayerState          │
+└──────────────────┘  └──────────────────┘  └────────────────────┘
+
+                   ┌──────────────────────────┐
+                   │        MP3Player         │
+                   │--------------------------│
+                   │ - state : PlayerState    │
+                   │ + setState(state)        │
+                   │ + play()                 │
+                   │ + pause()                │
+                   │ + stop()                 │
+                   └──────────────────────────┘
+
+
+

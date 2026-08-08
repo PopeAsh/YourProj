@@ -166,5 +166,77 @@ public class Mp3App {
         if (!found) {
             System.out.println("Not MEEP found.");
         }
+       
+class PlayingState implements PlayerState {
+    public void play(MP3Player player) {
+        System.out.println("Already playing.");
     }
+
+    public void pause(MP3Player player) {
+        System.out.println("Pausing playback.");
+        player.setState(new PausedState());
+    }
+
+    public void stop(MP3Player player) {
+        System.out.println("Stopping playback.");
+        player.setState(new StoppedState());
+    }
+}
+
+class PausedState implements PlayerState {
+    public void play(MP3Player player) {
+        System.out.println("Resuming playback.");
+        player.setState(new PlayingState());
+    }
+
+    public void pause(MP3Player player) {
+        System.out.println("Already paused.");
+    }
+
+    public void stop(MP3Player player) {
+        System.out.println("Stopping playback.");
+        player.setState(new StoppedState());
+    }
+}
+
+class StoppedState implements PlayerState {
+    public void play(MP3Player player) {
+        System.out.println("Starting playback.");
+        player.setState(new PlayingState());
+    }
+
+    public void pause(MP3Player player) {
+        System.out.println("Cannot pause. Player is stopped.");
+    }
+
+    public void stop(MP3Player player) {
+        System.out.println("Already stopped.");
+    }
+}
+
+class MP3Player {
+    private PlayerState state;
+
+    public MP3Player() {
+        state = new StoppedState();
+    }
+
+    public void setState(PlayerState state) {
+        this.state = state;
+    }
+
+    public void play() {
+        state.play(this);
+    }
+
+    public void pause() {
+        state.pause(this);
+    }
+
+    public void stop() {
+        state.stop(this);
+    }
+}
+    }
+    
 }
